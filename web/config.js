@@ -8,8 +8,8 @@ window.AGENTPAY_CONFIG = {
   explorerUrl: "https://explorer-test.qday.info",
   decimals: 6,
   token: "0x456569838f1d43009A91ebA4263147Afd7233483", // tUSD8 on Aevum testnet
-  registry: "0x0000000000000000000000000000000000000000", // TODO after deploy
-  checkout: "0x0000000000000000000000000000000000000000", // TODO after deploy
-  vault: "0x0000000000000000000000000000000000000000", // TODO after deploy
-  deployBlock: 0n,
+  registry: "0x49CeaB89f42000De4A4Ca47eAcFed4A862C2873B", // deployed 2026-11-28
+  checkout: "0x2B669e3EA29cf2f9e7D30723E95a033eD0CFA1DA", // deployed 2026-11-28
+  vault: "0x103a6945b079636b7EC00a0172341Ff2C1E8d3bB", // deployed 2026-11-28
+  deployBlock: 4328295n,
 };

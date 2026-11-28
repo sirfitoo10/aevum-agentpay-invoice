@@ -111,8 +111,25 @@ the kit's `check-shanghai.mjs`), legacy transactions, HTTPS polling (no WebSocke
 1,000-block log limit, and explorer contract verification is not available yet — so
 addresses + the exact commit are published here instead.
 
-**Deployment (Aevum Testnet, chain 44005):** _to be filled at deploy time — addresses,
-explorer links, and 2–3 transaction hashes showing a human payment and an agent payment._
+**Deployment (Aevum Testnet, chain 44005)** — deployed 2026-11-28 from
+`0xFB1E16be397Bd41fc77eF84126F15e1186f6F178` at block 4328295:
+
+- PayeeRegistry: [0x49CeaB89f42000De4A4Ca47eAcFed4A862C2873B](https://explorer-test.qday.info/address/0x49CeaB89f42000De4A4Ca47eAcFed4A862C2873B) — deploy tx [0xe84bb7ce…f8f90](https://explorer-test.qday.info/tx/0xe84bb7ce1a43bccd12a4e4efc130192ee81f333a6ba2c1adaa5b2e86d04f8f90)
+- InvoiceCheckout: [0x2B669e3EA29cf2f9e7D30723E95a033eD0CFA1DA](https://explorer-test.qday.info/address/0x2B669e3EA29cf2f9e7D30723E95a033eD0CFA1DA) — deploy tx [0xbf2409bc…df88c](https://explorer-test.qday.info/tx/0xbf2409bc862e507431585618d11c887dc7af6aa467123f5e0e31be09b66df88c)
+- AgentVault: [0x103a6945b079636b7EC00a0172341Ff2C1E8d3bB](https://explorer-test.qday.info/address/0x103a6945b079636b7EC00a0172341Ff2C1E8d3bB) — deploy tx [0x550babf3…6f207a](https://explorer-test.qday.info/tx/0x550babf3812643a0be02cf66b819a543cb9795590508dfc5533ef797556c207a)
+
+**Live demo on testnet** (real tUSD8, deployer acting as payee + agent for the demo):
+name `agentpay-demo` registered ([tx](https://explorer-test.qday.info/tx/0xd733abbb79ce99aac788c7ae3511307c702baa8f4309765a7c544ec512e21e63)),
+vault funded with 2 tUSD8 ([tx](https://explorer-test.qday.info/tx/0x507d8fe6b966e26e19229f2617ce0fc8770c4531c66eb654b38cd15ace0cc590)),
+agent set with a 1 tUSD8 per-invoice cap and 2 tUSD8 daily cap
+([tx](https://explorer-test.qday.info/tx/0x7bf06834da1279dfc3456b450575f5d80dcf2760013853def1f5212bceac5b2b)).
+Two invoices were then announced and paid by the agent within its caps:
+0.5 tUSD8 ([announce](https://explorer-test.qday.info/tx/0x89b1ba066bd7bbc8466906838a47b810a7b84bf136e837f86bba5a46e30c1dbc) ·
+[agentPay](https://explorer-test.qday.info/tx/0x8bda04969e1830b2130b24e5130f849be5a7465a206cdfb898a6ed286720afdb))
+and 0.25 tUSD8 ([announce](https://explorer-test.qday.info/tx/0x977460c975e7d1c39e1ad6c9d9a8cc5e0de4c16f6a10e2f2df0b4acddef5d7c7) ·
+[agentPay](https://explorer-test.qday.info/tx/0x81c255519b37a9248c88ede585798f74d53b29957d747c05b259b7168f5d5654)).
+Both read `isPaid = true` on-chain; the vault ends holding 1.25 tUSD8 with
+`spentToday = 0.75 tUSD8`.
 
 ## Safety & controls checklist (what the contracts enforce)
 
