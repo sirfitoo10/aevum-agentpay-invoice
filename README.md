@@ -2,6 +2,8 @@
 
 **Aevum Builder Challenge #1** · tUSD8 payments on **Aevum Testnet (chain 44005)**
 
+**Live demo:** https://sirfitoo10.github.io/aevum-agentpay-invoice/ · **Demo video:** https://www.youtube.com/watch?v=_9tdaDZNGds · **DoraHacks Build:** https://dorahacks.io/build/52278
+
 AgentPay is an invoice payment flow that runs end-to-end — *"I want to pay" → "Paid,
 verified, and recorded"* — for two kinds of payers:
 
