@@ -147,6 +147,46 @@ Both read `isPaid = true` on-chain; the vault ends holding 1.25 tUSD8 with
 - No private keys in this repo; deployer/relayer/agent keys are test-only wallets held in
   local keystores / env, never committed.
 
+## A note on agent authority (scoped grants, session keys, identity)
+
+AgentPay deliberately enforces the agent's authority **on-chain in `AgentVault`**
+rather than through an ERC-4337 smart account with session keys. The security
+property is the same — a scoped, revocable capability: the agent's key can *only*
+settle allowlisted merchants' signed quotes, under a per-invoice cap and a daily
+cap, and the owner can pause or revoke it instantly. The difference is where the
+enforcement lives: in the vault contract, so it holds no matter which wallet
+software the agent runs, and it needs no account-abstraction infrastructure on
+the target chain. Likewise, `PayeeRegistry` is the identity primitive — a unique,
+human-readable name→address binding (confirmation of payee) — standing in for
+QDay's ERC-8004 registry, which the starter kit states is not open for this
+challenge. The gasless rail (`payWithAuthorization`, EIP-3009) is the sponsored
+transaction: the payer signs off-chain and a relayer submits and pays the gas.
+
+## Roadmap
+
+- **ERC-8004 integration** — resolve payee names against QDay's ERC-8004 registry
+  once it opens, keeping `PayeeRegistry` as the fallback.
+- **Recurring invoices** — standing quotes for subscriptions and payroll-style
+  schedules, paid by the agent inside the same caps.
+- **Multi-agent vaults** — several agents per vault, each with its own caps and
+  merchant allowlist, plus per-agent spend reporting.
+- **Merchant tooling** — invoice dashboard, payment webhooks and CSV receipts so
+  settlements drop straight into accounting software.
+- **Mainnet path** — audited contracts, then deployment on Aevum mainnet with a
+  production stablecoin.
+
+## Path to scale & business model
+
+The pattern is token- and chain-agnostic: any ERC-20 stablecoin, any EVM chain,
+the same three contracts. The first users are the ones who already feel the pain
+— freelancers and agencies whose clients pay late, marketplaces settling seller
+invoices, and AI-agent operators who need to pay for services without handing an
+agent an unrestricted wallet. Revenue: a small per-settlement fee (0.1–0.25%) on
+agent-paid invoices, a SaaS tier for teams running multiple agent vaults
+(dashboards, webhooks, reporting), and a relayer margin on gasless payments.
+Distribution follows the agent ecosystem itself: every agent framework needs a
+way to pay, and a capped vault is the piece they cannot safely improvise.
+
 ## Stack & credits
 
 Solidity 0.8.24 (Shanghai) · Foundry · OpenZeppelin Contracts · TypeScript + viem ·
